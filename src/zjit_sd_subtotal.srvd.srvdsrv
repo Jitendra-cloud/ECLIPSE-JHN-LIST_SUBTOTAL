@@ -1,0 +1,4 @@
+@EndUserText.label: 'List report with subtotal'
+define service ZJIT_SD_SUBTOTAL {
+  expose zcjs_c_subtotal as Travel_With_Subtotal;
+}

@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI: { headerInfo: { typeName: 'Travel', typeNamePlural: 'Travels', typeImageUrl: 'sap-icon://filter-facets', title.value: 'TravelId' },
+       presentationVariant: [{ sortOrder: [{ by: 'TravelId', direction: #ASC }], groupBy: [ 'CustomerId' ], totalBy: [ 'CustomerId' ], total: [ 'BookingFee' ], visualizations: [{ type: #AS_LINEITEM }] }] }
+
+annotate entity zcjs_c_subtotal with
+{
+  @UI.facet: [ { label: 'Travel Report', id: 'HeaderData', purpose: #HEADER, type: #FIELDGROUP_REFERENCE, position: 10 , targetQualifier: 'HeaderData' },
+               { label: 'General Data', id: 'EditableData', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, position: 20, targetQualifier: 'GeneralData' },
+               { label: 'Change Control', id: 'ChangeControl', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, position: 100 , targetQualifier: 'ChangeControl' } ]
+
+
+  @UI.lineItem: [ { position: 10 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'HeaderData' }]
+  @UI.hidden: true
+  TravelUuid;
+
+  @UI.lineItem: [ { position: 20 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 20, qualifier: 'HeaderData' }]
+  TravelId;
+
+  @UI.lineItem: [ { position: 30 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'GeneralData' }]
+  AgencyId;
+
+  @UI.lineItem: [ { position: 40 , importance: #HIGH, cssDefault:{width: '5rem'} } ]
+  @UI.fieldGroup: [{ position: 40, qualifier: 'GeneralData' }]
+  CustomerId;
+
+  @UI.lineItem: [ { position: 50 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 50, qualifier: 'GeneralData' }]
+  BeginDate;
+
+  @UI.lineItem: [ { position: 60 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'ChangeControl' }]
+  EndDate;
+
+  @UI.lineItem: [ { position: 70 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 70, qualifier: 'ChangeControl' }]
+  BookingFee;
+
+  @UI.lineItem: [ { position: 80 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 80, qualifier: 'ChangeControl' }]
+  TotalPrice;
+
+  @UI.lineItem: [ { position: 90 , importance: #HIGH, cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 90, qualifier: 'ChangeControl' }]
+  CurrencyCode;
+
+  @UI.lineItem: [ { position: 100 , importance: #HIGH, cssDefault:{width: '9rem'} } ]
+  @UI.fieldGroup: [{ position: 100, qualifier: 'ChangeControl' }]
+  Description;
+
+  @UI.lineItem: [ { position: 110 , importance: #HIGH, cssDefault:{width: '6rem'} } ]
+  @UI.fieldGroup: [{ position: 110, qualifier: 'ChangeControl' }]
+  OverallStatus;
+
+}
